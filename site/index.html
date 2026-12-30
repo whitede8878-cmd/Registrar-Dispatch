@@ -168,6 +168,7 @@ f.onsubmit=async e=>{
  const data={};KEYS.forEach(k=>data[k]=F[k].value.trim());
  if(KEYS.some(k=>!data[k]))return say('Fill in every field.');
  const id=editing?editing.id:idFor(data.no),file=F.file.files[0],old=editing;
+ if(!F.file.files[0]&&!(editing&&editing.fileId))return say('Attach the document file.');
  $('save').disabled=true;say('Saving…');
  try{
   const ref=db.doc('entries/'+id);
