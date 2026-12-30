@@ -76,8 +76,8 @@ td:nth-child(1):before{content:"Dispatch no."}td:nth-child(2):before{content:"Da
 td:last-child:not([colspan]):before{content:none}td:last-child{padding-top:8px}
 }
 @media(min-width:761px){
-table{table-layout:fixed;min-width:1150px}
-th:nth-child(1){width:115px}th:nth-child(2){width:100px}th:nth-child(3){width:130px}th:nth-child(4){width:100px}th:nth-child(6){width:120px}th:nth-child(7){width:85px}th:nth-child(8){width:100px}th:nth-child(9){width:210px}
+table{table-layout:fixed;min-width:1200px}
+th:nth-child(1){width:165px}th:nth-child(2){width:100px}th:nth-child(3){width:130px}th:nth-child(4){width:100px}th:nth-child(6){width:120px}th:nth-child(7){width:85px}th:nth-child(8){width:100px}th:nth-child(9){width:210px}
 tbody tr{height:52px}
 th,td,td:first-child{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 td[colspan]{white-space:normal}
@@ -98,7 +98,7 @@ small{display:block;font:600 .9rem "Source Sans 3",system-ui,sans-serif;letter-s
 <div class="stats"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><b id="sTotal">0</b>Entries</div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color:#2e8b57"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><b id="sDocs">0</b>With document</div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color:#d97706"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><b id="sGaps">0</b>Blank numbers</div></div>
 <section class="card"><h2>Entry details</h2>
 <form id="f">
-<label>Dispatch no.<input name="no" required maxlength="60"></label>
+<label>Dispatch no.<small>TU/Reg./2027/ is added for you</small><input name="no" required maxlength="40" placeholder="001"></label>
 <label>Date<input name="date" type="date" required></label>
 <label>Name<input name="name" required maxlength="150"></label>
 <label>Place<input name="place" required maxlength="150"></label>
@@ -116,7 +116,7 @@ small{display:block;font:600 .9rem "Source Sans 3",system-ui,sans-serif;letter-s
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
-const $=id=>document.getElementById(id),f=$('f'),F=f.elements,KEYS=['no','date','name','place','subject'];
+const $=id=>document.getElementById(id),f=$('f'),F=f.elements,KEYS=['no','date','name','place','subject'],PREFIX='TU/Reg./2027/';
 let db,assets,dl,all=[],editing=null,armed=null;
 const say=t=>$('msg').textContent=t;
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
@@ -150,7 +150,7 @@ function render(){
   tr.insertCell().textContent=r.addedBy||'';
   tr.insertCell().textContent=dmy(day(r.updatedAt));
   const act=tr.insertCell();
-  if(r.gap){tr.className='gap';act.append(btn('Edit',()=>{reset();F.no.value=r.no;f.scrollIntoView();F.name.focus()}));continue}
+  if(r.gap){tr.className='gap';act.append(btn('Edit',()=>{reset();F.no.value=r.no.replace(PREFIX,'');f.scrollIntoView();F.name.focus()}));continue}
   act.append(btn('Edit',()=>{reset();editing=r;KEYS.forEach(k=>F[k].value=r[k]||'');F.no.readOnly=true;$('save').textContent='Save changes';f.scrollIntoView()}),
    btn(armed===r.id?'Confirm delete':'Delete',async()=>{
     if(armed!==r.id){armed=r.id;return render()}
@@ -164,6 +164,7 @@ f.onsubmit=async e=>{
  e.preventDefault();
  const data={};KEYS.forEach(k=>data[k]=F[k].value.trim());
  if(KEYS.some(k=>!data[k]))return say('Fill in every field.');
+ if(!editing){const n=data.no.toLowerCase().startsWith(PREFIX.toLowerCase())?data.no.slice(PREFIX.length):data.no;if(!n)return say('Enter the dispatch number.');data.no=PREFIX+n}
  const id=editing?editing.id:idFor(data.no),file=F.file.files[0],old=editing;
  if(!F.file.files[0]&&!(editing&&editing.fileId))return say('Attach the document file.');
  $('save').disabled=true;say('Saving…');
