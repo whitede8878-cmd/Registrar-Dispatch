@@ -56,13 +56,11 @@ td button{padding:3px 12px;margin-right:6px;font-size:.88rem}
 td button.alt:nth-child(2){color:var(--red)}
 #out{color:#fff;border-color:#ffffff55}#out.alt:hover{background:#ffffff1a}
 #out[hidden]{display:none}
-#gate{position:fixed;inset:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;overflow:auto}
-.intro{background:var(--navy);color:#fff;border-right:4px solid var(--stamp);display:flex;flex-direction:column;justify-content:center;padding:48px}
-.intro h1{font-size:clamp(2rem,4vw,3rem)}.intro p{margin:12px 0 0;font-size:1.15rem;opacity:.85}
-#gate form{display:grid;gap:16px;align-content:center;width:min(360px,100% - 40px);margin:auto;padding:32px 0}
+#gate{position:fixed;inset:0;z-index:5;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
+#gate form{display:grid;grid-template-columns:1fr;gap:14px;width:min(340px,100%);margin:auto;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+#gate form h2{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+#gate form label{gap:5px;color:var(--mute);font-size:.82rem;font-weight:600}
 #gmsg{margin:0;color:var(--red)}
-#gate.checking form{animation:reveal 0s 4s both}
-@keyframes reveal{from{visibility:hidden}to{visibility:visible}}
 @media(max-width:900px){#f{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
 #gate{grid-template-columns:1fr;grid-template-rows:auto 1fr}
@@ -93,8 +91,7 @@ td[colspan]{white-space:normal}
 </style>
 </head>
 <body>
-<div id="gate" class="checking"><div class="intro"><h1>Dispatch Register</h1><p>Every outgoing letter, in order.</p><svg class="art" viewBox="0 0 200 120" aria-hidden="true"><circle cx="128" cy="60" r="56" fill="#fff" opacity=".1"/><rect x="82" y="22" width="72" height="62" rx="6" fill="#fff" opacity=".75"/><path d="M94 36h48M94 46h36" stroke="#1d55b8" stroke-width="4" stroke-linecap="round"/><rect x="70" y="52" width="96" height="58" rx="8" fill="#fff"/><path d="M72 56l46 32 46-32" fill="none" stroke="#132a4e" stroke-width="4"/><circle cx="160" cy="102" r="14" fill="#c4432b"/><path d="M153 102l5 5 9-10" fill="none" stroke="#fff" stroke-width="3"/><path d="M12 46l44-18-14 40-9-13z" fill="#ffd166"/><path d="M10 88q28 8 44-14" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 6"/></svg></div>
-<form><h2>Sign in</h2><label>Username<input name="user" required autocomplete="username"></label><label>Password<input name="code" type="password" required autocomplete="current-password"></label><button>Open register</button><p id="gmsg" role="alert"></p></form></div>
+<div id="gate"><form><h1>Dispatch Register</h1><label>Username<input name="user" required autocomplete="username"></label><label>Password<input name="code" type="password" required autocomplete="current-password"></label><button>Open register</button><p id="gmsg" role="alert"></p></form></div>
 <header class="top"><div><h1>Dispatch Register</h1><button id="out" class="alt" type="button" hidden>Sign out</button></div></header>
 <main>
 <div class="banner"><div><h2>Outgoing mail</h2><p>Record it, attach it, find it later.</p></div><svg class="art" viewBox="0 0 200 120" aria-hidden="true"><circle cx="128" cy="60" r="56" fill="#fff" opacity=".1"/><rect x="82" y="22" width="72" height="62" rx="6" fill="#fff" opacity=".75"/><path d="M94 36h48M94 46h36" stroke="#1d55b8" stroke-width="4" stroke-linecap="round"/><rect x="70" y="52" width="96" height="58" rx="8" fill="#fff"/><path d="M72 56l46 32 46-32" fill="none" stroke="#132a4e" stroke-width="4"/><circle cx="160" cy="102" r="14" fill="#c4432b"/><path d="M153 102l5 5 9-10" fill="none" stroke="#fff" stroke-width="3"/><path d="M12 46l44-18-14 40-9-13z" fill="#ffd166"/><path d="M10 88q28 8 44-14" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 6"/></svg></div>
