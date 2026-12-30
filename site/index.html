@@ -46,9 +46,9 @@ th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vert
 th{background:var(--bg);color:var(--mute);font-size:.85rem;font-weight:600;white-space:nowrap}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:var(--soft)}
-td:first-child{font-weight:700;font-variant-numeric:tabular-nums;min-width:110px}
+td:first-child{font-weight:700;font-variant-numeric:tabular-nums}
 td:nth-child(2){white-space:nowrap}
-td:last-child{white-space:nowrap}
+td:last-child{text-align:left;white-space:nowrap}
 tr.gap td{color:var(--mute);background:repeating-linear-gradient(135deg,transparent 0 8px,var(--bg) 8px 16px)}
 tr.gap td:first-child{font-weight:400}
 td[colspan]{text-align:center;padding:32px;color:var(--mute);font-weight:400}
@@ -76,10 +76,10 @@ td:nth-child(1):before{content:"Dispatch no."}td:nth-child(2):before{content:"Da
 td:last-child:not([colspan]):before{content:none}td:last-child{padding-top:8px}
 }
 @media(min-width:761px){
-table{table-layout:fixed;min-width:1200px}
-th:nth-child(1){width:165px}th:nth-child(2){width:100px}th:nth-child(3){width:130px}th:nth-child(4){width:100px}th:nth-child(6){width:120px}th:nth-child(7){width:85px}th:nth-child(8){width:100px}th:nth-child(9){width:210px}
+table{table-layout:fixed;min-width:1150px}
+th:nth-child(1){width:190px}th:nth-child(2){width:100px}th:nth-child(3){width:130px}th:nth-child(4){width:100px}th:nth-child(6){width:120px}th:nth-child(7){width:85px}th:nth-child(8){width:100px}th:nth-child(9){width:165px}
 tbody tr{height:52px}
-th,td,td:first-child{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+th,td{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 td[colspan]{white-space:normal}
 }
 .stats div{position:relative}
