@@ -83,7 +83,7 @@ td:last-child:not([colspan]):before{content:none}td:last-child{padding-top:8px}
 th{position:sticky;top:0;z-index:1}
 table{table-layout:fixed}
 th,td{padding-left:8px;padding-right:8px}
-th:nth-child(1){width:165px}th:nth-child(2){width:95px}th:nth-child(3){width:125px}th:nth-child(4){width:95px}th:nth-child(6){width:100px}th:nth-child(7){width:80px}th:nth-child(8){width:95px}th:nth-child(9){width:185px}
+th:nth-child(1){width:165px}th:nth-child(2){width:95px}th:nth-child(3){width:125px}th:nth-child(4){width:95px}th:nth-child(6){width:100px}th:nth-child(7){width:80px}th:nth-child(8){width:95px}th:nth-child(9){width:180px}
 tbody tr{height:52px}
 th,td{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 td[colspan]{white-space:normal}
@@ -98,7 +98,7 @@ small{display:block;font:600 .9rem "Source Sans 3",system-ui,sans-serif;letter-s
 @media(min-width:1400px){
 .split{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}
 #f{grid-template-columns:1fr}
-th:nth-child(1){width:160px}th:nth-child(2){width:90px}th:nth-child(3){width:105px}th:nth-child(4){width:85px}th:nth-child(6){width:105px}th:nth-child(7){width:90px}th:nth-child(8){width:90px}th:nth-child(9){width:160px}
+th:nth-child(1){width:160px}th:nth-child(2){width:90px}th:nth-child(3){width:105px}th:nth-child(4){width:85px}th:nth-child(6){width:105px}th:nth-child(7){width:90px}th:nth-child(8){width:90px}th:nth-child(9){width:180px}
 }
 @media(min-width:1800px){th:nth-child(3){width:160px}th:nth-child(4){width:120px}th:nth-child(6){width:170px}}
 @media(min-width:1400px) and (min-height:650px){
@@ -187,10 +187,11 @@ function render(){
   if(r.gap){tr.className='gap';act.append(btn('Edit',()=>{reset();F.no.value=r.no;f.scrollIntoView();F.name.focus()}));continue}
   act.append(btn('Edit',()=>{reset();editing=r;KEYS.forEach(k=>F[k].value=r[k]||'');F.no.readOnly=true;$('save').textContent='Save changes';f.scrollIntoView()}),
    btn(armed===r.id?'Confirm delete':'Delete',async()=>{
-    if(armed!==r.id){armed=r.id;return render()}
+    if(armed!==r.id){armed=r.id;setTimeout(()=>{if(armed===r.id){armed=null;render()}},5000);return render()}
     armed=null;
     try{await db.doc('entries/'+r.id).delete();if(editing&&editing.id===r.id)reset();say('Entry deleted.')}catch(e){say('Could not delete: '+e.message)}
    }));
+  if(armed===r.id)act.firstChild.hidden=true;
  }
  if(!list.length){const td=body.insertRow().insertCell();td.colSpan=9;td.textContent=all.length?'No entry matches your search.':'No entries yet. Fill in the form above to add the first one.'}
 }
