@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dispatch Register</title>
  <link rel="icon" type="image/png" href="LOGO TANTIA.png">
-<meta name="dispatch-register" content="An online dispatch register. Record each outgoing letter's dispatch number, date, name, place and subject, attach its document, then search, edit or export the register. ">
+<meta name="claude:search" content="An online dispatch register. Record each outgoing letter's dispatch number, date, name, place and subject, attach its document, then search, edit or export the register. ">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap">
 <style>
 :root{color-scheme:light;--bg:#f2f4f7;--paper:#fff;--ink:#142033;--mute:#5a667a;--line:#dce1e9;--navy:#005f5f;--accent:#00706e;--soft:#e6f3f2;--on:#fff;--red:#b3261e;--stamp:#c4432b}
@@ -28,8 +28,8 @@ main{max-width:1800px;margin:auto;padding:24px 20px calc(40px + env(safe-area-in
 #f{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:20px}
 label{display:grid;gap:6px;align-content:start;font-weight:600;font-size:.9rem}
 .wide{grid-column:1/-1}
-input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:9px 11px;width:100%;min-width:0}
-input:hover{border-color:var(--mute)}input[readonly]{background:var(--bg)}
+input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:9px 11px;width:100%;min-width:0}
+input:hover,select:hover{border-color:var(--mute)}input[readonly]{background:var(--bg)}
 input[type=file]{border-style:dashed;font-weight:400}
 button{font:inherit;font-weight:600;padding:9px 20px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:var(--on);cursor:pointer}
 button:hover{filter:brightness(1.08)}
@@ -75,7 +75,7 @@ thead{display:none}table,tbody,tr,td{display:block}
 tr{border-bottom:1px solid var(--line);padding:8px 0}
 td,tbody tr:last-child td{border:0;padding:3px 20px;min-width:0;white-space:normal}
 td:not([colspan]):before{display:inline-block;width:100px;color:var(--mute);font-weight:400}
-td:nth-child(1):before{content:"Dispatch no."}td:nth-child(2):before{content:"Date"}td:nth-child(3):before{content:"Name"}td:nth-child(4):before{content:"Place"}td:nth-child(5):before{content:"Subject"}td:nth-child(6):before{content:"Document"}td:nth-child(7):before{content:"Added by"}td:nth-child(8):before{content:"Updated"}
+td:nth-child(1):before{content:"Dispatch no."}td:nth-child(2):before{content:"Date"}td:nth-child(3):before{content:"Name"}td:nth-child(4):before{content:"Place"}td:nth-child(5):before{content:"Subject"}td:nth-child(6):before{content:"Mode"}td:nth-child(7):before{content:"Document"}td:nth-child(8):before{content:"Added by"}td:nth-child(9):before{content:"Updated"}
 td:last-child:not([colspan]):before{content:none}td:last-child{padding-top:8px}
 }
 @media(min-width:1100px){
@@ -83,7 +83,7 @@ td:last-child:not([colspan]):before{content:none}td:last-child{padding-top:8px}
 th{position:sticky;top:0;z-index:1}
 table{table-layout:fixed}
 th,td{padding-left:8px;padding-right:8px}
-th:nth-child(1){width:165px}th:nth-child(2){width:95px}th:nth-child(3){width:125px}th:nth-child(4){width:95px}th:nth-child(6){width:100px}th:nth-child(7){width:80px}th:nth-child(8){width:95px}th:nth-child(9){width:180px}
+th:nth-child(1){width:160px}th:nth-child(2){width:90px}th:nth-child(3){width:100px}th:nth-child(4){width:85px}th:nth-child(6){width:95px}th:nth-child(7){width:95px}th:nth-child(8){width:75px}th:nth-child(9){width:90px}th:nth-child(10){width:165px}
 tbody tr{height:52px}
 th,td{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 td[colspan]{white-space:normal}
@@ -95,16 +95,16 @@ small{display:block;font:600 .9rem "Source Sans 3",system-ui,sans-serif;letter-s
 .brand{display:flex;align-items:center;gap:12px}.brand img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:3px}
 .top>div{padding:8px 0}
 #gate img{width:150px;justify-self:center;background:#fff;border-radius:8px;padding:6px}#gate h1{text-align:center}
-@media(min-width:1400px){
+@media(min-width:1500px){
 .split{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}
 #f{grid-template-columns:1fr}
-th:nth-child(1){width:160px}th:nth-child(2){width:90px}th:nth-child(3){width:105px}th:nth-child(4){width:85px}th:nth-child(6){width:105px}th:nth-child(7){width:90px}th:nth-child(8){width:90px}th:nth-child(9){width:180px}
+th:nth-child(1){width:155px}th:nth-child(2){width:88px}th:nth-child(3){width:95px}th:nth-child(4){width:80px}th:nth-child(6){width:95px}th:nth-child(7){width:95px}th:nth-child(8){width:75px}th:nth-child(9){width:88px}th:nth-child(10){width:165px}
 }
-@media(min-width:1800px){th:nth-child(3){width:160px}th:nth-child(4){width:120px}th:nth-child(6){width:170px}}
-@media(min-width:1400px) and (min-height:650px){
+@media(min-width:1800px){th:nth-child(3){width:160px}th:nth-child(4){width:120px}th:nth-child(6){width:120px}th:nth-child(7){width:170px}}
+@media(min-width:1500px) and (min-height:730px){
 #f{grid-template-columns:1fr 1fr;gap:10px;padding:14px}
 #f label{gap:3px;min-width:0}
-#f input{padding:6px 8px}
+#f input,#f select{padding:6px 8px}
 #f button{padding:7px 18px}
 .split .card>h2{padding:10px 14px}
 #msg{margin:4px 0 0}
@@ -133,6 +133,7 @@ main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding-b
 <label>Name<input name="name" required maxlength="150"></label>
 <label>Place<input name="place" required maxlength="150"></label>
 <label class="wide">Subject<input name="subject" required maxlength="500"></label>
+<label class="wide">Mode of dispatch<select name="mode" required><option value="">Select mode</option><option>Speed Post</option><option>Registered Post</option><option>Courier</option><option>By Hand</option><option>Email</option><option>WhatsApp</option></select></label>
 <label class="wide">Document file (PDF or image, up to 32 MB)<input name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp"></label>
 <div class="wide"><button id="save" disabled>Save entry</button> <button type="button" class="alt" id="clear">Clear</button></div>
 </form></section>
@@ -140,7 +141,7 @@ main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding-b
 </div>
 <section class="card">
 <div class="bar"><h2>Dispatch Register</h2><input id="q" type="search" placeholder="Search number, name, place or subject" aria-label="Search"><button class="alt" id="csv" type="button">Export CSV</button></div>
-<div class="scroll"><table><thead><tr><th>Dispatch no.</th><th>Date</th><th>Name</th><th>Place</th><th>Subject</th><th>Document</th><th>Added by</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Dispatch no.</th><th>Date</th><th>Name</th><th>Place</th><th>Subject</th><th>Mode</th><th>Document</th><th>Added by</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section>
 </div>
 </main>
@@ -148,7 +149,7 @@ main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding-b
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
-const $=id=>document.getElementById(id),f=$('f'),F=f.elements,KEYS=['no','date','name','place','subject'];
+const $=id=>document.getElementById(id),f=$('f'),F=f.elements,KEYS=['no','date','name','place','subject','mode'];
 const PREFIX='TU/Reg(04)/2027/';
 const full=n=>n.startsWith(PREFIX)?n:PREFIX+n;
 let db,assets,dl,all=[],editing=null,armed=null;
@@ -194,7 +195,7 @@ function render(){
    }));
   if(armed===r.id)act.firstChild.hidden=true;
  }
- if(!list.length){const td=body.insertRow().insertCell();td.colSpan=9;td.textContent=all.length?'No entry matches your search.':'No entries yet. Fill in the form above to add the first one.'}
+ if(!list.length){const td=body.insertRow().insertCell();td.colSpan=10;td.textContent=all.length?'No entry matches your search.':'No entries yet. Fill in the form above to add the first one.'}
 }
 f.onsubmit=async e=>{
  e.preventDefault();
@@ -219,7 +220,7 @@ $('clear').onclick=reset;$('q').oninput=render;
 $('csv').onclick=async()=>{
  if(!dl)return say('Export is not available in this view.');
  const cell=v=>{v=String(v||'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
- const rows=[['Dispatch no.','Date','Name','Place','Subject','Document','Added by','Updated'],...shown().map(r=>[...KEYS,'fileName','addedBy'].map(k=>k==='date'?dmy(r[k]):k==='no'?full(r.no):r[k]).concat(dmy(day(r.updatedAt))))];
+ const rows=[['Dispatch no.','Date','Name','Place','Subject','Mode','Document','Added by','Updated'],...shown().map(r=>[...KEYS,'fileName','addedBy'].map(k=>k==='date'?dmy(r[k]):k==='no'?full(r.no):r[k]).concat(dmy(day(r.updatedAt))))];
  try{await dl.save({filename:'dispatch-register.csv',data:'\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')})}catch(e){say('Export did not finish: '+e.message)}
 };
 reset();render();
