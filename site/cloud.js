@@ -2,7 +2,7 @@ const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:localSto
 let started,refresh=()=>{};
 const ready=new Promise(r=>started=r);
 const check=({data,error})=>{if(error)throw Error(error.code==='23505'?'That dispatch no. or file is already in the register.':error.message);return data};
-const toRow=d=>({no:d.no,date:d.date,name:d.name,place:d.place,subject:d.subject,file_id:d.fileId,file_name:d.fileName,file_hash:d.fileHash});
+const toRow=d=>({no:d.no,date:d.date,name:d.name,place:d.place,subject:d.subject,mode:d.mode||'',file_id:d.fileId,file_name:d.fileName,file_hash:d.fileHash});
 const toDoc=r=>({...r,fileId:r.file_id,fileName:r.file_name,fileHash:r.file_hash,addedBy:r.added_by,updatedAt:r.updated_at});
 async function readAll(){let out=[];for(let i=0;;i+=1000){const part=check(await sb.from('entries').select('*').order('id').range(i,i+999));out=out.concat(part);if(part.length<1000)return out}}
 const api={
