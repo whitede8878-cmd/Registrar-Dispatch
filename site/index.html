@@ -162,7 +162,8 @@ function withGaps(){
  for(const a of Object.values(groups)){
   a.sort((x,y)=>x.n-y.n);
   const w=a[0].d[0]==='0'?a[0].d.length:0;
-  for(let i=1;i<a.length;i++)for(let n=a[i-1].n+1;n<a[i].n&&gaps.length<1000;n++)gaps.push({no:a[i].p+String(n).padStart(w,'0'),gap:true});
+  let next=1;
+  for(const x of a){for(;next<x.n&&gaps.length<1000;next++)gaps.push({no:x.p+String(next).padStart(w,'0'),gap:true});next=x.n+1}
  }
  return [...all,...gaps].sort((a,b)=>a.no.localeCompare(b.no,undefined,{numeric:true}));
 }
